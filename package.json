@@ -1,0 +1,80 @@
+{
+  "name": "git-assume-unchanged-buttons",
+  "displayName": "Git Assume Unchanged Buttons",
+  "description": "在 VS Code 中標記、取消標記及查看 Git assume-unchanged 檔案。",
+  "version": "0.1.0",
+  "publisher": "local-tools",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "assume-unchanged"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:gitAssumeUnchanged.mark",
+    "onCommand:gitAssumeUnchanged.unmark",
+    "onCommand:gitAssumeUnchanged.list"
+  ],
+  "main": "./src/extension.js",
+  "files": [
+    "src/**",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitAssumeUnchanged.mark",
+        "title": "標記為 Assume Unchanged",
+        "category": "Git",
+        "icon": "$(eye-closed)"
+      },
+      {
+        "command": "gitAssumeUnchanged.unmark",
+        "title": "取消 Assume Unchanged",
+        "category": "Git",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "gitAssumeUnchanged.list",
+        "title": "查看 Assume Unchanged 檔案",
+        "category": "Git",
+        "icon": "$(list-unordered)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "gitAssumeUnchanged.mark",
+          "group": "git@90",
+          "when": "resourceScheme == file"
+        },
+        {
+          "command": "gitAssumeUnchanged.unmark",
+          "group": "git@91",
+          "when": "resourceScheme == file"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Git Assume Unchanged",
+      "properties": {
+        "gitAssumeUnchanged.gitPath": {
+          "type": "string",
+          "default": "",
+          "description": "Git 執行檔路徑。留空時依序使用 VS Code 的 git.path 與 PATH 中的 git。",
+          "scope": "machine"
+        }
+      }
+    }
+  }
+}
